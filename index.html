@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarteraStock - Gestión y Ventas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CarteraStock</h1>
+            <p>Cotizador de ventas y control rápido de inventario de carteras</p>
+        </header>
+
+        <section class="card">
+            <h2>1. Catálogo de Modelos</h2>
+            <div class="input-group">
+                <input type="text" id="bagModel" placeholder="Modelo (ej. Tote Bag Cuero)">
+                <input type="text" id="bagColor" placeholder="Color (ej. Negro)">
+                <input type="number" id="bagPrice" placeholder="Precio ($)" step="0.01" min="0.01">
+                <input type="number" id="bagStock" placeholder="Stock inicial" min="1">
+                <button onclick="addProduct()">Agregar al catálogo</button>
+            </div>
+            <ul id="catalogList" class="item-list"></ul>
+        </section>
+
+        <section class="card">
+            <h2>2. Registrar Venta</h2>
+            <div class="input-group">
+                <select id="productSelect">
+                    <option value="">Selecciona una cartera...</option>
+                </select>
+                <input type="number" id="saleQty" placeholder="Cantidad" min="1" value="1">
+                <input type="number" id="discountInput" placeholder="Descuento (%)" min="0" max="100" value="0">
+                <button onclick="registerSale()">Vender</button>
+            </div>
+            <ul id="salesList" class="item-list"></ul>
+        </section>
+
+        <section class="card results">
+            <h2>3. Resumen de Caja</h2>
+            <div class="totals">
+                <p><strong>Carteras vendidas:</strong> <span id="totalUnits">0</span></p>
+                <p><strong>Ingresos totales:</strong> $<span id="totalRevenue">0.00</span></p>
+            </div>
+            <button class="btn-reset" onclick="resetAll()">Reiniciar día</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
